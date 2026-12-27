@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramiro Navarro | Identidad Digital — Desarrollo Web, Python & Contenido</title>
+  <style>
+    :root {
+      --bg: #070B14;
+      --card: #101829;
+      --border: #1e2d4a;
+      --cyan: #00B4FF;
+      --red: #E61919;
+      --text: #E2E8F0;
+      --muted: #94A3B8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 5%;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.5px; color: #fff; }
+    .brand span.red { color: var(--red); }
+    .brand span.cyan { color: var(--cyan); }
+    nav { display: flex; align-items: center; gap: 1.2rem; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: 0.2s; }
+    nav a:hover { color: var(--cyan); }
+    .lang-btn {
+      background: transparent; border: 1px solid var(--cyan); color: var(--cyan);
+      padding: 0.35rem 0.8rem; border-radius: 6px; cursor: pointer; font-weight: 600;
+      transition: 0.2s;
+    }
+    .lang-btn:hover { background: var(--cyan); color: var(--bg); }
+
+    /* Hero */
+    .hero {
+      padding: 5rem 5% 4rem; max-width: 1100px; margin: 0 auto; text-align: center;
+    }
+    .badge {
+      display: inline-block; padding: 0.35rem 0.9rem; border-radius: 50px;
+      background: rgba(0, 180, 255, 0.12); border: 1px solid rgba(0, 180, 255, 0.4);
+      color: var(--cyan); font-size: 0.85rem; font-weight: 600; margin-bottom: 1.5rem;
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.15; margin-bottom: 1.2rem; color: #fff; }
+    .hero h1 span { color: var(--cyan); }
+    .hero p { max-width: 720px; margin: 0 auto 2rem; color: var(--muted); font-size: 1.1rem; }
+    .cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 0.85rem 1.8rem; border-radius: 8px; text-decoration: none; font-weight: 700;
+      transition: 0.2s; display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-primary { background: var(--red); color: #fff; }
+    .btn-primary:hover { background: #c51414; transform: translateY(-2px); }
+    .btn-secondary { background: var(--card); color: var(--cyan); border: 1px solid var(--cyan); }
+    .btn-secondary:hover { background: rgba(0, 180, 255, 0.12); transform: translateY(-2px); }
+
+    /* Sections */
+    section { padding: 4rem 5%; max-width: 1150px; margin: 0 auto; }
+    .section-title { font-size: 2rem; color: #fff; margin-bottom: 0.5rem; text-align: center; }
+    .section-sub { color: var(--muted); text-align: center; margin-bottom: 2.5rem; }
+
+    /* Cards Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1.6rem; transition: 0.25s; display: flex; flex-direction: column;
+    }
+    .card:hover { border-color: var(--cyan); transform: translateY(-4px); }
+    .card h3 { color: #fff; margin-bottom: 0.6rem; font-size: 1.25rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; flex-grow: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tag {
+      font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 4px;
+      background: rgba(255,255,255,0.06); color: var(--cyan); border: 1px solid var(--border);
+    }
+
+    /* Portfolio Images */
+    .project-card { padding: 0; overflow: hidden; }
+    .project-img {
+      width: 100%; height: 210px; object-fit: cover; object-position: top;
+      background: #0a1020; border-bottom: 1px solid var(--border);
+    }
+    .project-body { padding: 1.4rem; display: flex; flex-direction: column; flex-grow: 1; }
+    .project-link {
+      margin-top: 1rem; color: var(--cyan); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    }
+    .project-link:hover { text-decoration: underline; }
+
+    /* Contact */
+    .contact-box {
+      background: linear-gradient(135deg, #101829 0%, #0b1323 100%);
+      border: 1px solid var(--cyan); border-radius: 16px; padding: 3rem 2rem; text-align: center;
+    }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+
+    footer {
+      text-align: center; padding: 2rem 5%; color: var(--muted); font-size: 0.85rem;
+      border-top: 1px solid var(--border); margin-top: 2rem;
+    }
+
+    @media (max-width: 640px) {
+      nav a { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand"><span class="red">IDENTIDAD</span> <span class="cyan">DIGITAL</span></div>
+    <nav>
+      <a href="#servicios" data-es="Servicios" data-en="Services">Servicios</a>
+      <a href="#proyectos" data-es="Proyectos" data-en="Projects">Proyectos</a>
+      <a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
+      <button class="lang-btn" id="langToggle">EN</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="badge" data-es="⚡ Disponible para proyectos remotos" data-en="⚡ Available for remote projects">⚡ Disponible para proyectos remotos</div>
+    <h1 data-es="Ramiro Navarro — <span>Soluciones Web, Python & Contenido Digital</span>"
+        data-en="Ramiro Navarro — <span>Web Solutions, Python & Digital Content</span>">
+      Ramiro Navarro — <span>Soluciones Web, Python & Contenido Digital</span>
+    </h1>
+    <p data-es="Desarrollo sistemas web a medida, automatizaciones en Python, identidad visual para marcas y gestión integral de redes y medios digitales. Transformo ideas en herramientas listas para facturar."
+       data-en="I build custom web systems, Python automations, brand visual identity, and full social media & digital outlet management. Turning ideas into revenue-ready tools.">
+      Desarrollo sistemas web a medida, automatizaciones en Python, identidad visual para marcas y gestión integral de redes y medios digitales. Transformo ideas en herramientas listas para facturar.
+    </p>
+    <div class="cta-group">
+      <a href="https://wa.me/5493832689487?text=Hola%20Ramiro,%20vi%20tu%20portafolio%20y%20quiero%20consultar%20por%20un%20proyecto." target="_blank" class="btn btn-primary" data-es="Hablar por WhatsApp" data-en="Chat on WhatsApp">Hablar por WhatsApp</a>
+      <a href="#proyectos" class="btn btn-secondary" data-es="Ver proyectos reales" data-en="View live projects">Ver proyectos reales</a>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <h2 class="section-title" data-es="Servicios" data-en="Services">Servicios</h2>
+    <p class="section-sub" data-es="Tecnología, diseño y comunicación en un solo lugar." data-en="Technology, design, and communication in one place.">Tecnología, diseño y comunicación en un solo lugar.</p>
+    <div class="grid">
+      <div class="card">
+        <h3 data-es="💻 Desarrollo Web & Python" data-en="💻 Web & Python Development">💻 Desarrollo Web & Python</h3>
+        <p data-es="Sistemas de gestión, paneles administrativos, plataformas de sorteos/ventas en vivo, bases de datos SQLite/Firebase y bots de alertas automatizadas."
+           data-en="Management systems, admin dashboards, live raffle/sales platforms, SQLite/Firebase databases, and automated alert bots.">
+          Sistemas de gestión, paneles administrativos, plataformas de sorteos/ventas en vivo, bases de datos SQLite/Firebase y bots de alertas automatizadas.
+        </p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">HTML/CSS/JS</span><span class="tag">Firebase</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 data-es="🎨 Diseño Gráfico & Branding" data-en="🎨 Graphic Design & Branding">🎨 Diseño Gráfico & Branding</h3>
+        <p data-es="Placas informativas de alto impacto, flyers promocionales, banners para streaming y radio, e identidad visual coherente para redes sociales."
+           data-en="High-impact news graphics, promotional flyers, streaming & radio banners, and cohesive visual identity for social media.">
+          Placas informativas de alto impacto, flyers promocionales, banners para streaming y radio, e identidad visual coherente para redes sociales.
+        </p>
+        <div class="tags">
+          <span class="tag">Branding</span><span class="tag">Flyers</span><span class="tag">Social Media</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 data-es="🎙️ Contenido, Radio & Community" data-en="🎙️ Content, Radio & Community">🎙️ Contenido, Radio & Community</h3>
+        <p data-es="Redacción de noticias y copy persuasivo, gestión de comunidades en Facebook/Instagram, operación técnica y producción de contenido para medios."
+           data-en="News writing & persuasive copy, Facebook/Instagram community management, broadcast operation, and media content production.">
+          Redacción de noticias y copy persuasivo, gestión de comunidades en Facebook/Instagram, operación técnica y producción de contenido para medios.
+        </p>
+        <div class="tags">
+          <span class="tag">Copywriting</span><span class="tag">Meta Business</span><span class="tag">Norte FM 99.3</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <h2 class="section-title" data-es="Proyectos Destacados" data-en="Featured Projects">Proyectos Destacados</h2>
+    <p class="section-sub" data-es="Casos reales en producción y diseño aplicado." data-en="Real production systems and applied design.">Casos reales en producción y diseño aplicado.</p>
+    <div class="grid">
+
+      <div class="card project-card">
+        <img src="img/rifa-vivo.jpg" alt="Bolillero en Vivo Norte FM 99.3" class="project-img" />
+        <div class="project-body">
+          <h3 data-es="Plataforma de Sorteo en Vivo" data-en="Live Raffle Platform">Plataforma de Sorteo en Vivo</h3>
+          <p data-es="Sistema completo en Python/Flask para 1.000 números: panel de administración, control de reservas/pagos, caja separada, reportes CSV y bolillero animado en tiempo real."
+             data-en="Full Python/Flask system for 1,000 tickets: admin panel, booking/payment tracking, separate cash register, CSV exports, and animated live draw screen.">
+            Sistema completo en Python/Flask para 1.000 números: panel de administración, control de reservas/pagos, caja separada, reportes CSV y bolillero animado en tiempo real.
+          </p>
+          <div class="tags">
+            <span class="tag">Python / Flask</span><span class="tag">SQLite</span><span class="tag">PythonAnywhere</span>
+          </div>
+          <a href="https://messiah.pythonanywhere.com/nortefm/comprar" target="_blank" class="project-link" data-es="Ver sistema en vivo →" data-en="View live system →">Ver sistema en vivo →</a>
+        </div>
+      </div>
+
+      <div class="card project-card">
+        <img src="img/rifa-admin.jpg" alt="Panel Admin Identidad Digital" class="project-img" />
+        <div class="project-body">
+          <h3 data-es="Panel de Gestión & Multi-Vendedor" data-en="Management & Multi-Vendor Panel">Panel de Gestión & Multi-Vendedor</h3>
+          <p data-es="Interfaz móvil para gestión rápida de estados (Libre / Reservado / Pagado), búsqueda instantánea por número o comprador y seguimiento de vendedores por WhatsApp."
+             data-en="Mobile-first interface for fast status management (Free / Reserved / Paid), instant search by number or buyer, and WhatsApp vendor tracking.">
+            Interfaz móvil para gestión rápida de estados (Libre / Reservado / Pagado), búsqueda instantánea por número o comprador y seguimiento de vendedores por WhatsApp.
+          </p>
+          <div class="tags">
+            <span class="tag">Dashboard</span><span class="tag">Mobile First</span><span class="tag">WhatsApp API</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card project-card">
+        <img src="img/norte-placas.jpg" alt="Diseño Norte FM 99.3" class="project-img" />
+        <div class="project-body">
+          <h3 data-es="Identidad Visual — Norte FM 99.3" data-en="Visual Identity — Norte FM 99.3">Identidad Visual — Norte FM 99.3</h3>
+          <p data-es="Creación de sistema visual para radio local: placas de noticias de último momento, flyers de eventos y sorteos, y banners para transmisiones en vivo en múltiples redes."
+             data-en="Visual system for a local radio station: breaking news graphics, event & giveaway flyers, and multi-platform livestream banners.">
+            Creación de sistema visual para radio local: placas de noticias de último momento, flyers de eventos y sorteos, y banners para transmisiones en vivo en múltiples redes.
+          </p>
+          <div class="tags">
+            <span class="tag">Diseño</span><span class="tag">Medios</span><span class="tag">Redes</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="contact-box">
+      <h2 class="section-title" data-es="¿Trabajamos juntos?" data-en="Let's work together?">¿Trabajamos juntos?</h2>
+      <p style="color: var(--muted); max-width: 600px; margin: 0.5rem auto;"
+         data-es="Contame qué necesitás automatizar, diseñar o gestionar y te respondo hoy mismo."
+         data-en="Tell me what you need to automate, design, or manage and I'll reply today.">
+        Contame qué necesitás automatizar, diseñar o gestionar y te respondo hoy mismo.
+      </p>
+      <div class="contact-links">
+        <a href="https://wa.me/5493832689487" target="_blank" class="btn btn-primary">📱 WhatsApp: +54 9 3832 689487</a>
+        <a href="mailto:mesiasnavarro708@gmail.com" class="btn btn-secondary">✉️ mesiasnavarro708@gmail.com</a>
+        <a href="https://github.com/Mesias708" target="_blank" class="btn btn-secondary">💻 GitHub: Mesias708</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span data-es="© 2026 Ramiro Mesías Navarro · Identidad Digital — Recreo, Catamarca, Argentina"
+          data-en="© 2026 Ramiro Mesías Navarro · Identidad Digital — Recreo, Catamarca, Argentina">
+      © 2026 Ramiro Mesías Navarro · Identidad Digital — Recreo, Catamarca, Argentina
+    </span>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('langToggle');
+    let lang = 'es';
+    btn.addEventListener('click', () => {
+      lang = lang === 'es' ? 'en' : 'es';
+      btn.textContent = lang === 'es' ? 'EN' : 'ES';
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-es]').forEach(el => {
+        el.innerHTML = el.getAttribute(`data-${lang}`);
+      });
+    });
+  </script>
+</body>
+</html>
